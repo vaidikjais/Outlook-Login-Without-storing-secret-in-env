@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Microsoft OAuth2 Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔐 Microsoft OAuth2 Demo</h1>
+        <p class="subtitle">Sign in with your Microsoft/Outlook account</p>
+      </header>
+
+      <main>
+        <!-- Login Section (shown when NOT logged in) -->
+        {% if not logged_in %}
+        <div id="login-section" class="card">
+          <div class="status-message">
+            <p>👤 You are not logged in</p>
+          </div>
+          <a href="/auth/login" class="btn btn-primary">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 23 23"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0 0h10.815v10.815H0V0zm0 12.185h10.815V23H0V12.185zM12.185 0H23v10.815H12.185V0zm0 12.185H23V23H12.185V12.185z"
+                fill="currentColor"
+              />
+            </svg>
+            Sign in with Microsoft
+          </a>
+        </div>
+        {% endif %}
+
+        <!-- User Profile Section (shown when logged in) -->
+        {% if logged_in %}
+        <div id="profile-section" class="card">
+          <div class="profile-info">
+            <div class="profile-icon">
+              {{ user.name[0] if user and user.name else "?" }}
+            </div>
+            <div class="profile-details">
+              <p class="welcome-text">Welcome back!</p>
+              <p class="user-name">{{ user.name if user else "User" }}</p>
+              <p class="user-email">{{ user.email if user else "" }}</p>
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button id="fetch-emails-btn" class="btn btn-secondary">
+              📧 Show my last emails
+            </button>
+            <a href="/auth/logout" class="btn btn-outline"> Logout </a>
+          </div>
+        </div>
+
+        <!-- Emails Section -->
+        <div id="emails-section" class="card" style="display: none">
+          <h2>📬 Your Recent Emails</h2>
+          <div id="emails-container">
+            <!-- Emails will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading" style="display: none">
+          <div class="spinner"></div>
+          <p>Loading emails...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-message" style="display: none">
+          <p id="error-text"></p>
+        </div>
+        {% endif %}
+      </main>
+
+      <footer>
+        <p>Built with FastAPI + Microsoft Graph API</p>
+        <p class="small-text">Demo application for OAuth2 authentication</p>
+      </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
